@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Support\Icon;
 use App\Support\ProjectText;
 use App\Support\Screenshots;
 use App\Support\Summary;
 use App\Support\Themes;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 
 final class SupportTest extends TestCase
 {
@@ -81,19 +79,5 @@ final class SupportTest extends TestCase
         self::assertArrayHasKey(Themes::DEFAULT, Themes::ALL);
         self::assertSame(array_keys(Themes::ALL), array_keys($config['themes']));
         self::assertSame(['label' => 'Minty Fresh', 'colorScheme' => 'light', 'themeColor' => '#4fc4cf'], $config['themes']['minty-fresh']);
-    }
-
-    #[Test]
-    public function iconIsInlinedWithTheHugeiconAttributes(): void
-    {
-        self::assertStringStartsWith('<svg width="26" height="26" class="icon hugeicon" xmlns="http://www.w3.org/2000/svg"', Icon::svg('three-d-view'));
-    }
-
-    #[Test]
-    public function prefixedIconFails(): void
-    {
-        $this->expectException(RuntimeException::class);
-
-        Icon::svg('huge-three-d-view');
     }
 }

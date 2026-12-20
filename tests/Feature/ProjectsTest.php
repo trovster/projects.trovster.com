@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Support\Icon;
+use App\View\Components\Icon;
+use App\View\Components\Projects\Meta;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -164,7 +165,7 @@ final class ProjectsTest extends TestCase
         $html = self::page('/about');
 
         self::assertLessThan(strpos($html, '<div class="project__main">'), strpos($html, '<aside class="project__side">'));
-        self::assertStringContainsString('<a href="https://projects.trovster.com" class="button button--back">', $html);
+        self::assertStringContainsString('<a href="https://projects.trovster.com/" class="button button--back">', $html);
     }
 
     #[Test]
@@ -194,7 +195,7 @@ final class ProjectsTest extends TestCase
             strpos($html, '/assets/build/assets/projects-'),
             strpos($html, '/assets/build/assets/project-themes-')
         );
-        self::assertMatchesRegularExpression('/<script type="module" src="\/assets\/build\/assets\/theme-[^"]+\.js"><\/script>/', $html);
+        self::assertMatchesRegularExpression('/<script type="module" src="https:\/\/projects\.trovster\.com\/assets\/build\/assets\/theme-[^"]+\.js"><\/script>/', $html);
     }
 
     #[Test]
@@ -250,7 +251,7 @@ final class ProjectsTest extends TestCase
         self::assertSame($count, substr_count($html, 'class="project__screenshot-popover popover shadow"'));
         self::assertSame(2 * $count, substr_count($html, 'class="project__screenshot-browser"'));
 
-        $positions = array_map(static fn (string $image): int|false => strpos($html, "src=\"{$image}\""), $images);
+        $positions = array_map(static fn (string $image): int|false => strpos($html, "src=\"https://projects.trovster.com{$image}\""), $images);
 
         self::assertNotContains(false, $positions);
         self::assertSame($positions, array_values(array_unique($positions)));
@@ -300,7 +301,7 @@ final class ProjectsTest extends TestCase
         self::assertMatchesRegularExpression($pagination(4, 3, 1), $html);
         self::assertStringContainsString('aria-controls="project-screenshot-1"', $html);
         self::assertStringContainsString('alt="Links profile page with a purple and pink gradient theme."', $html);
-        self::assertMatchesRegularExpression('/<script type="module" src="\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
+        self::assertMatchesRegularExpression('/<script type="module" src="https:\/\/projects\.trovster\.com\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
     }
 
     #[Test]
@@ -309,7 +310,7 @@ final class ProjectsTest extends TestCase
         $checked = 0;
 
         foreach (['', ...self::projects()] as $project) {
-            preg_match_all('/src="(\/img\/projects\/[^"]+)"/', self::page("/{$project}"), $matches);
+            preg_match_all('/src="https:\/\/projects\.trovster\.com(\/img\/projects\/[^"]+)"/', self::page("/{$project}"), $matches);
 
             foreach ($matches[1] as $image) {
                 self::assertFileExists(self::buildPath($image));
@@ -324,7 +325,7 @@ final class ProjectsTest extends TestCase
     public function everyIconIsAnUnprefixedHugeicon(): void
     {
         $root = dirname(__DIR__, 2);
-        $names = [];
+        $names = [Meta::DEFAULT_ICON];
 
         foreach (glob("{$root}/source/_projects/*.md") ?: [] as $file) {
             if (preg_match('/^icon: *(\S+)/m', (string) file_get_contents($file), $match) === 1) {
@@ -332,9 +333,9 @@ final class ProjectsTest extends TestCase
             }
         }
 
-        foreach (glob("{$root}/source/{_components,_components/projects,_layouts}/*.blade.php", GLOB_BRACE) ?: [] as $file) {
-            preg_match_all('/<x-icon name="([^"]+)"|\$icon \?: \'([^\']+)\'/', (string) file_get_contents($file), $matches);
-            $names = [...$names, ...array_filter([...$matches[1], ...$matches[2]])];
+        foreach (glob("{$root}/resources/views/{components,components/projects,layouts}/*.blade.php", GLOB_BRACE) ?: [] as $file) {
+            preg_match_all('/<x-icon name="([^"]+)"/', (string) file_get_contents($file), $matches);
+            $names = [...$names, ...$matches[1]];
         }
 
         self::assertNotEmpty($names);
@@ -343,5 +344,41 @@ final class ProjectsTest extends TestCase
             self::assertDoesNotMatchRegularExpression('/^(o|s|m|huge)-/', $name, "Icon [{$name}] has a prefix.");
             self::assertFileExists(Icon::path($name), "Icon [{$name}] is missing.");
         }
+    }
+
+    /** GitHub Pages serves the site from a sub-folder until the custom domain is set, so nothing may point at the root. */
+    #[Test]
+    public function nothingLinksToTheRootSoTheSiteWorksInASubFolder(): void
+    {
+        $files = [
+            ...glob(self::buildPath('{,*/}index.html'), GLOB_BRACE) ?: [],
+            ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
+        ];
+
+        self::assertCount(30, $files);
+
+        foreach ($files as $file) {
+            self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
+        }
+
+        self::assertStringNotContainsString('": "/', (string) file_get_contents(self::buildPath('site.webmanifest')));
+    }
+
+    /** The stylesheets nest BEM selectors such as `&__inner`, which only PostCSS can flatten: browsers drop them. */
+    #[Test]
+    public function stylesheetsAreBuiltWithoutNesting(): void
+    {
+        $stylesheets = glob(self::buildPath('assets/build/assets/*.css')) ?: [];
+
+        self::assertCount(2, $stylesheets);
+
+        foreach ($stylesheets as $stylesheet) {
+            self::assertStringNotContainsString('&', (string) file_get_contents($stylesheet), $stylesheet);
+        }
+
+        self::assertStringContainsString(
+            '.project-theme-switcher-drawer--open .project-theme-switcher-drawer__inner',
+            (string) file_get_contents(glob(self::buildPath('assets/build/assets/projects-*.css'))[0])
+        );
     }
 }

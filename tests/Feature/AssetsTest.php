@@ -13,7 +13,7 @@ final class AssetsTest extends TestCase
 {
     private static function source(string $path): string
     {
-        $file = dirname(__DIR__, 2) . '/source/' . $path;
+        $file = dirname(__DIR__, 2) . '/resources/' . $path;
 
         self::assertFileExists($file);
 
@@ -89,8 +89,8 @@ final class AssetsTest extends TestCase
     #[Test]
     public function stylesheetUsesProjectTokensInsteadOfTailwind(): void
     {
-        $css = self::source('_assets/css/projects.css');
-        $themeCss = self::source('_assets/css/project-themes.css');
+        $css = self::source('css/projects.css');
+        $themeCss = self::source('css/project-themes.css');
 
         self::assertStringContainsString(':root,', $themeCss);
         self::assertStringContainsString('[data-project-theme="neon-icecream"]', $themeCss);
@@ -267,7 +267,7 @@ final class AssetsTest extends TestCase
     #[Test]
     public function reportedProjectThemesKeepInteractiveTextReadable(): void
     {
-        $themeCss = self::source('_assets/css/project-themes.css');
+        $themeCss = self::source('css/project-themes.css');
 
         foreach (['blue-blast', 'sky-blue', 'lush-meadow'] as $theme) {
             $tokens = self::projectThemeTokens($themeCss, $theme);
@@ -325,7 +325,7 @@ final class AssetsTest extends TestCase
     #[Test]
     public function projectsThemeScriptPersistsSelectedPalette(): void
     {
-        $script = dirname(__DIR__, 2) . '/source/_assets/js/theme.js';
+        $script = dirname(__DIR__, 2) . '/resources/js/theme.js';
 
         self::assertFileExists($script);
 
@@ -355,7 +355,7 @@ final class AssetsTest extends TestCase
     #[Test]
     public function screenshotScriptPaginatesWithArrowsAndKeys(): void
     {
-        $css = self::source('_assets/css/projects.css');
+        $css = self::source('css/projects.css');
 
         self::assertMatchesRegularExpression(
             '/\.project__screenshot-pagination > \.button\s*\{[\s\S]*?&:focus-visible\s*\{\s*outline-color: transparent;'
@@ -363,7 +363,7 @@ final class AssetsTest extends TestCase
             $css
         );
 
-        $js = self::source('_assets/js/screenshots.js');
+        $js = self::source('js/screenshots.js');
 
         self::assertStringContainsString('pagination.hidden = previous.left < gap', $js);
         self::assertStringContainsString("ArrowLeft: 'previous'", $js);

@@ -56,8 +56,8 @@ final class GenerateOgImages
     public function handle(Jigsaw $jigsaw): void
     {
         $this->manager = ImageManager::usingDriver(Driver::class);
-        $this->font = $jigsaw->getSourcePath() . '/_assets/fonts/Gilroy-Light.woff';
-        $this->fontBold = $jigsaw->getSourcePath() . '/_assets/fonts/Gilroy-Black.woff';
+        $this->font = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Light.woff';
+        $this->fontBold = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Black.woff';
 
         $destination = $jigsaw->getDestinationPath();
 
