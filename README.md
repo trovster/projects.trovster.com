@@ -16,6 +16,8 @@ npm run dev     # Vite with live reload; Jigsaw rebuilds build_local/
 npm run build   # Vite, then `jigsaw build production` into build_production/
 ```
 
+Locally, Flock serves `build_local/` at https://projects.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://projects.trovster.test` so `npm run dev` serves assets over Flock's certificate. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
+
 ## Content
 
 Each project is a Markdown file in `source/_projects/`, its screenshots in `source/img/projects/{project}/`. Set `enabled: true` to publish it. The home page lists projects by title.
