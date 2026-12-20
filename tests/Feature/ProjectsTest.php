@@ -381,4 +381,19 @@ final class ProjectsTest extends TestCase
             (string) file_get_contents(glob(self::buildPath('assets/build/assets/projects-*.css'))[0])
         );
     }
+
+    /** The head describes this site alone: full share URLs, and nothing pointing back to trovster.com. */
+    #[Test]
+    public function headLinksOnlyToThisSiteWithFullShareUrls(): void
+    {
+        foreach (['/', '/movie-marquee'] as $path) {
+            $head = (string) strstr(self::page($path), '</head>', true);
+
+            self::assertStringNotContainsString('www.trovster.com', $head, $path);
+            self::assertStringNotContainsString('webmention', $head, $path);
+            self::assertMatchesRegularExpression('/<meta property="og:url" content="https:\\/\\/projects\\.trovster\\.com[^"]*" \\/>/', $head, $path);
+            self::assertMatchesRegularExpression('/<meta property="og:image" content="https:\\/\\/projects\\.trovster\\.com\\/[^"]+" \\/>/', $head, $path);
+            self::assertMatchesRegularExpression('/<meta name="twitter:image" content="https:\\/\\/projects\\.trovster\\.com\\/[^"]+" \\/>/', $head, $path);
+        }
+    }
 }
