@@ -1,0 +1,272 @@
+:root,
+[data-project-theme="minty-fresh"] {
+    --project-color-background: #fffffe;
+    --project-color-headline: #181818;
+    --project-color-paragraph: #2e2e2e;
+    --project-color-button: #4fc4cf;
+    --project-color-button-text: #181818;
+    --project-color-stroke: #181818;
+    --project-color-main: #f2eef5;
+    --project-color-highlight: #4fc4cf;
+    --project-color-secondary: #994ff3;
+    --project-color-tertiary: #fbdd74;
+    --project-color-card-background: #f0e2e1;
+    --project-color-card-headline: #181818;
+    --project-color-card-paragraph: #2e2e2e;
+    --project-color-card-tag-background: #50c4cf;
+    --project-color-card-tag-text: #001858;
+    --project-color-card-highlight: #fbdd74;
+    --project-color-paragraph-soft: rgb(from var(--project-color-paragraph) r g b / 0.7);
+    --project-color-faint: rgb(from var(--project-color-stroke) r g b / 0.1);
+    --project-color-border-soft: rgb(from var(--project-color-stroke) r g b / 0.15);
+    --project-color-grid: rgb(from var(--project-color-headline) r g b / 0.04);
+    --project-color-card-line: rgb(from var(--project-color-card-headline) r g b / 0.1);
+    --project-color-focus: var(--project-color-button);
+    --project-color-backdrop: rgb(from var(--project-color-headline) r g b / 0.45);
+    --project-font-display: "Gilroy Black", sans-serif;
+    --project-font-body: "Gilroy Light", sans-serif;
+    --project-font-editorial: Georgia, Cambria, "Times New Roman", serif;
+    --project-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --project-leading-hero: 0.9;
+    --project-tracking-wide: 0.24em;
+    --project-tracking-tight: 0.18em;
+    --project-tracking-footer: 0.2em;
+    --project-radius: 0.25rem;
+    --project-border: 1px solid var(--project-color-stroke);
+    --project-border-soft: 1px solid var(--project-color-border-soft);
+    --project-border-swatch: 3px solid var(--midnight-blue);
+    --project-shadow-box: 3px 3px 0 var(--project-color-stroke);
+    --project-shadow-box-hover: 6px 6px 0 var(--project-color-stroke);
+    --project-shadow-theme-switcher: 0 18px 40px rgb(from var(--project-color-stroke) r g b / 0.16);
+    --project-shadow-pop: 10px 10px 0 var(--project-color-button);
+    --project-max-width: 80rem;
+    --project-touch-target: 2.75rem;
+    --project-gutter: 1rem;
+    --project-section-space: 2.5rem;
+    --project-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --project-duration-fast: 150ms;
+    --project-duration-medium: 250ms;
+    --project-grid-hero: minmax(0, 1fr) 18rem;
+    --project-grid-detail: 17rem minmax(0, 1fr);
+    --midnight-blue: #1f1235;
+    color-scheme: light;
+}
+
+[data-project-theme="neon-icecream"] {
+    --project-color-background: #fffffe;
+    --project-color-headline: #00214d;
+    --project-color-paragraph: #1b2d45;
+    --project-color-button: #00ebc7;
+    --project-color-button-text: #00214d;
+    --project-color-stroke: #00214d;
+    --project-color-main: #fffffe;
+    --project-color-highlight: #00ebc7;
+    --project-color-secondary: #ff5470;
+    --project-color-tertiary: #fde24f;
+    --project-color-card-background: #f2f4f6;
+    --project-color-card-headline: #00214d;
+    --project-color-card-paragraph: #1b2d45;
+    --project-color-card-tag-background: #fde24f;
+    --project-color-card-tag-text: #00214d;
+    --project-color-card-highlight: #fde24f;
+}
+
+[data-project-theme="sunny-day"] {
+    --project-color-background: #fffffe;
+    --project-color-headline: #272343;
+    --project-color-paragraph: #2d334a;
+    --project-color-button: #ffd803;
+    --project-color-button-text: #272343;
+    --project-color-stroke: #272343;
+    --project-color-main: #fffffe;
+    --project-color-highlight: #ffd803;
+    --project-color-secondary: #e3f6f5;
+    --project-color-tertiary: #bae8e8;
+    --project-color-card-background: #e3f6f5;
+    --project-color-card-headline: #272343;
+    --project-color-card-paragraph: #2d334a;
+    --project-color-card-tag-background: #bae8e8;
+    --project-color-card-tag-text: #272343;
+    --project-color-card-highlight: #ffd803;
+}
+
+[data-project-theme="pastel-dreams"] {
+    --project-color-background: #fef6e4;
+    --project-color-headline: #001858;
+    --project-color-paragraph: #172c66;
+    --project-color-button: #f582ae;
+    --project-color-button-text: #001858;
+    --project-color-stroke: #001858;
+    --project-color-main: #f3d2c1;
+    --project-color-highlight: #f582ae;
+    --project-color-secondary: #8bd3dd;
+    --project-color-tertiary: #f582ae;
+    --project-color-card-background: #f3d2c1;
+    --project-color-card-headline: #001858;
+    --project-color-card-paragraph: #172c66;
+    --project-color-card-tag-background: #8bd3dd;
+    --project-color-card-tag-text: #001858;
+    --project-color-card-highlight: #f582ae;
+}
+
+[data-project-theme="dark-cool"] {
+    --project-color-background: #16161a;
+    --project-color-headline: #fffffe;
+    --project-color-paragraph: #94a1b2;
+    --project-color-button: #7f5af0;
+    --project-color-button-text: #fffffe;
+    --project-color-stroke: #010101;
+    --project-color-main: #16161a;
+    --project-color-highlight: #7f5af0;
+    --project-color-secondary: #72757e;
+    --project-color-tertiary: #2cb67d;
+    --project-color-card-background: #242629;
+    --project-color-card-headline: #fffffe;
+    --project-color-card-paragraph: #94a1b2;
+    --project-color-card-tag-background: #2cb67d;
+    --project-color-card-tag-text: #fffffe;
+    --project-color-card-highlight: #7f5af0;
+    color-scheme: dark;
+}
+
+[data-project-theme="dark-sunset"] {
+    --project-color-background: #0f0e17;
+    --project-color-headline: #fffffe;
+    --project-color-paragraph: #a7a9be;
+    --project-color-button: #ff8906;
+    --project-color-button-text: #fffffe;
+    --project-color-stroke: #000;
+    --project-color-main: #0f0e17;
+    --project-color-highlight: #ff8906;
+    --project-color-secondary: #f25f4c;
+    --project-color-tertiary: #e53170;
+    --project-color-card-background: #1a1924;
+    --project-color-card-headline: #fffffe;
+    --project-color-card-paragraph: #a7a9be;
+    --project-color-card-tag-background: #e53170;
+    --project-color-card-tag-text: #fffffe;
+    --project-color-card-highlight: #ff8906;
+    color-scheme: dark;
+}
+
+[data-project-theme="blue-blast"] {
+    --project-color-background: #232946;
+    --project-color-headline: #fffffe;
+    --project-color-paragraph: #b8c1ec;
+    --project-color-button: #eebbc3;
+    --project-color-button-text: #232946;
+    --project-color-stroke: #121629;
+    --project-color-main: #232946;
+    --project-color-highlight: #eebbc3;
+    --project-color-secondary: #fffffe;
+    --project-color-tertiary: #eebbc3;
+    --project-color-card-background: #121629;
+    --project-color-card-headline: #fffffe;
+    --project-color-card-paragraph: #b8c1ec;
+    --project-color-card-tag-background: #eebbc3;
+    --project-color-card-tag-text: #eebbc3;
+    --project-color-card-highlight: #d4939d;
+    color-scheme: dark;
+}
+
+[data-project-theme="italian-calm"] {
+    --project-color-background: #faeee7;
+    --project-color-headline: #33272a;
+    --project-color-paragraph: #594a4e;
+    --project-color-button: #ff8ba7;
+    --project-color-button-text: #33272a;
+    --project-color-stroke: #33272a;
+    --project-color-main: #fffffe;
+    --project-color-highlight: #ff8ba7;
+    --project-color-secondary: #ffc6c7;
+    --project-color-tertiary: #c3f0ca;
+    --project-color-card-background: #fffffe;
+    --project-color-card-headline: #33272a;
+    --project-color-card-paragraph: #594a4e;
+    --project-color-card-tag-background: #ffc6c7;
+    --project-color-card-tag-text: #33272a;
+    --project-color-card-highlight: #33272a;
+}
+
+[data-project-theme="sky-blue"] {
+    --project-color-background: #fffffe;
+    --project-color-headline: #094067;
+    --project-color-paragraph: #5f6c7b;
+    --project-color-button: #3da9fc;
+    --project-color-button-text: #fffffe;
+    --project-color-stroke: #094067;
+    --project-color-main: #fffffe;
+    --project-color-highlight: #3da9fc;
+    --project-color-secondary: #90b4ce;
+    --project-color-tertiary: #ef4565;
+    --project-color-card-background: #fffffe;
+    --project-color-card-headline: #094067;
+    --project-color-card-paragraph: #5f6c7b;
+    --project-color-card-tag-background: #3da9fc;
+    --project-color-card-tag-text: #094067;
+    --project-color-card-highlight: #ef4565;
+}
+
+[data-project-theme="choco-dessert"] {
+    --project-color-background: #55423d;
+    --project-color-headline: #fffffe;
+    --project-color-paragraph: #fff3ec;
+    --project-color-button: #9656a1;
+    --project-color-button-text: #271c19;
+    --project-color-stroke: #140d0b;
+    --project-color-main: #fff3ec;
+    --project-color-highlight: #e78fb3;
+    --project-color-secondary: #ffc0ad;
+    --project-color-tertiary: #9656a1;
+    --project-color-card-background: #ffc0ad;
+    --project-color-card-headline: #271c19;
+    --project-color-card-paragraph: #fff3ec;
+    --project-color-card-tag-background: #fffffe;
+    --project-color-card-tag-text: #271c19;
+    --project-color-card-highlight: #9656a1;
+    color-scheme: dark;
+}
+
+[data-project-theme="lush-meadow"] {
+    --project-color-background: #004643;
+    --project-color-headline: #fffffe;
+    --project-color-paragraph: #abd1c6;
+    --project-color-button: #f9bc60;
+    --project-color-button-text: #001e1d;
+    --project-color-stroke: #001e1d;
+    --project-color-main: #004643;
+    --project-color-highlight: #f9bc60;
+    --project-color-secondary: #abd1c6;
+    --project-color-tertiary: #e16162;
+    --project-color-card-background: #001e1d;
+    --project-color-card-headline: #fffffe;
+    --project-color-card-paragraph: #abd1c6;
+    --project-color-card-tag-background: #004643;
+    --project-color-card-tag-text: #f9bc60;
+    --project-color-card-highlight: #f9bc60;
+    color-scheme: dark;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        translate: -1.5rem 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        translate: 0 1.25rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
