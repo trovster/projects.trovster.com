@@ -1,3 +1,5 @@
+import './popovers.js'
+
 const storageKey = 'project-theme'
 const root = document.documentElement
 const projectThemeConfig = window.ProjectThemes || {}

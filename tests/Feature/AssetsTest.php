@@ -371,4 +371,20 @@ final class AssetsTest extends TestCase
         self::assertStringContainsString('current.hidePopover()', $js);
         self::assertStringContainsString('target.showPopover()', $js);
     }
+
+    #[Test]
+    public function screenshotScriptSwipesBetweenPopovers(): void
+    {
+        $js = self::source('js/screenshots.js');
+
+        self::assertStringContainsString("document.addEventListener('touchstart'", $js);
+        self::assertStringContainsString("x < 0 ? 'next' : 'previous'", $js);
+    }
+
+    #[Test]
+    public function tapsOutsideAPopoverDoNotReachThePageUnderneath(): void
+    {
+        self::assertStringContainsString("import './popovers.js'", self::source('js/theme.js'));
+        self::assertStringContainsString('!pressedWithPopover.contains(event.target)', self::source('js/popovers.js'));
+    }
 }

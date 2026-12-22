@@ -71,3 +71,36 @@ document.addEventListener('keydown', event => {
   event.preventDefault()
   current.querySelector(`[data-project-screenshot="${step}"]`)?.click()
 })
+
+// Swipe anywhere on the page, as the popover is small on a phone.
+let swipe = null
+
+document.addEventListener('touchstart', event => {
+  const popover = document.querySelector('.project__screenshot-popover:popover-open')
+  const [touch] = event.touches
+
+  // Two fingers are zooming, and one finger on a zoomed page is looking around the screenshot.
+  swipe = popover && event.touches.length === 1 && window.visualViewport.scale < 1.01
+    ? { popover, x: touch.clientX, y: touch.clientY }
+    : null
+}, { passive: true })
+
+document.addEventListener('touchend', event => {
+  if (!swipe) {
+    return
+  }
+
+  const [touch] = event.changedTouches
+  const { popover } = swipe
+  const x = touch.clientX - swipe.x
+  const y = touch.clientY - swipe.y
+
+  swipe = null
+
+  if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y)) {
+    return
+  }
+
+  // The popover from the start of the swipe, as lifting a finger outside it has already closed it.
+  popover.querySelector(`[data-project-screenshot="${x < 0 ? 'next' : 'previous'}"]`)?.click()
+})
